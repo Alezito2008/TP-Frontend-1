@@ -1,0 +1,79 @@
+---
+interface NavbarUrl {
+    nombre: string,
+    url: string,
+}
+
+const urls: Array<NavbarUrl> = [
+    {
+        nombre: 'Generador de contraseñas',
+        url: 'generador-contraseñas'
+    },
+    {
+        nombre: 'Generador de colores',
+        url: 'generador-colores'
+    },
+    {
+        nombre: 'Conversor de unidades',
+        url: 'conversor-unidades'
+    }
+]
+---
+
+<aside id="sidebar">
+    <ul>
+        {urls.map(({url, nombre}) => <li>
+            <a href={url}>{nombre}</a>
+        </li>)}
+    </ul>
+</aside>
+
+<style>
+    aside {
+        position: fixed;
+        background-color: var(--color-primary-surface);
+        width: min(360px, 100%);
+        height: 100%;
+        padding-top: 24px;
+        transform: translateX(-100%);
+        transition: transform .3s ease;
+        z-index: 100;
+
+        &.open {
+            transform: translateX(0);
+        }
+    }
+
+    ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    li {
+        font-weight: 500;
+        display: flex;
+        place-items: center;
+        gap: 12px;
+
+        svg {
+            width: 24px;
+        }
+    }
+
+    a {
+        text-decoration: none;
+        color: var(--color-text-primary);
+        transition: transform .2s ease;
+
+        &:hover {
+            transform: translateX(8px);
+            text-shadow: 0 0 5px rgb(255, 255, 255, 0.5);
+        }
+    }
+
+    path {
+        fill: var(--color-text-primary);
+    }
+</style>
