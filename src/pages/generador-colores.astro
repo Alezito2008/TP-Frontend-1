@@ -1,0 +1,62 @@
+---
+import Card from "../components/Card.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Generador de colores">
+    <Card>
+        <div id="colores">
+            <div id="color-1"></div>
+            <div id="color-2"></div>
+            <div id="color-3"></div>
+            <div id="color-4"></div>
+            <div id="color-5"></div>
+            <div id="color-6"></div>
+        </div>
+        <div slot="footer" class="footer">
+            <button class="btn--primary" id="generar-color">Generar</button>
+        </div>
+    </Card>
+</BaseLayout>
+
+<script>
+    const boton = document.querySelector('#generar-color');
+    boton?.addEventListener('click', () => {
+        const hue = Math.floor(Math.random() * 360);
+        document.querySelector('#color-1')?.setAttribute('style', `background-color: hsl(${hue}, 100%, 90%)`);
+        document.querySelector('#color-2')?.setAttribute('style', `background-color: hsl(${hue}, 100%, 70%)`);
+        document.querySelector('#color-3')?.setAttribute('style', `background-color: hsl(${hue}, 100%, 40%)`);
+        document.querySelector('#color-4')?.setAttribute('style', `background-color: hsl(${hue}, 100%, 30%)`);
+        document.querySelector('#color-5')?.setAttribute('style', `background-color: hsl(${hue}, 100%, 20%)`);
+        document.querySelector('#color-6')?.setAttribute('style', `background-color: hsl(${hue}, 100%, 10%)`);
+    });
+</script>
+
+<style>
+    #colores {
+        display: grid;
+        grid-auto-flow: column;
+        border-radius: 5px;
+        height: 256px;
+        overflow: hidden;
+    }
+
+    #color-1 {
+        background-color: hsl(0, 100%, 90%);
+    }
+    #color-2 {
+        background-color: hsl(0, 100%, 70%);
+    }
+    #color-3 {
+        background-color: hsl(0, 100%, 40%);
+    }
+    #color-4 {
+        background-color: hsl(0, 100%, 30%);
+    }
+    #color-5 {
+        background-color: hsl(0, 100%, 20%);
+    }
+    #color-6 {
+        background-color: hsl(0, 100%, 10%);
+    }
+</style>

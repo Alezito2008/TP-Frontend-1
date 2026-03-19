@@ -95,4 +95,11 @@ button, input {
     }
 }
 
-
+.btn--primary {
+    padding: 8px 14px;
+    background-color: var(--color-primary);
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
