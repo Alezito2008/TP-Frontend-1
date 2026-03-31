@@ -1,7 +1,83 @@
 ---
+import Card from "../components/Card.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
 const dolarApi = 'https://dolarapi.com/v1/dolares';
 const response = await fetch(dolarApi);
 const data = await response.json();
 
-console.log(data)
+const dolarOficial = data.find((dolar: any) => dolar.nombre === 'Oficial');
 ---
+
+<BaseLayout title="Conversor de dólares">
+<div id="app" data-valor={dolarOficial?.venta}></div>
+  <Card>
+    <h3 slot="header">Conversor</h3>
+    <input type="text" placeholder="Ingrese la cantidad en dólares" id="dolar-input">
+    <p id="resultado"></p>
+
+    <div slot="footer" class="footer">
+      <button id="intercambiar" class="btn--primary">Intercambiar</button>
+    </div>
+  </Card>
+</BaseLayout>
+
+<style>
+    input {
+        border: none;
+        outline: none;
+        padding: 8px 12px;
+        border-radius: 5px;
+    }
+</style>
+
+<script>
+  const app = document.getElementById('app');
+  const valorDolar = Number(app.dataset.valor);
+
+  const dolarInput = document.getElementById('dolar-input');
+  const resultado = document.getElementById('resultado');
+  const intercambiarBtn = document.getElementById('intercambiar');
+
+  let modo = 'USD_A_ARS'; // estado
+
+  const formatear = (num) => {
+    return new Intl.NumberFormat('es-AR', {
+      style: 'currency',
+      currency: 'ARS',
+      maximumFractionDigits: 2
+    }).format(num);
+  };
+
+  const convertir = () => {
+    const valor = parseFloat(dolarInput.value);
+
+    if (isNaN(valor)) {
+      resultado.textContent = 'Ingresá un número válido';
+      return;
+    }
+
+    if (modo === 'USD_A_ARS') {
+      const pesos = valor * valorDolar;
+      resultado.textContent = `${valor} USD = ${formatear(pesos)}`;
+    } else {
+      const dolares = valor / valorDolar;
+      resultado.textContent = `${formatear(valor)} = ${dolares.toFixed(2)} USD`;
+    }
+  };
+
+
+  intercambiarBtn.addEventListener('click', () => {
+    modo = modo === 'USD_A_ARS' ? 'ARS_A_USD' : 'USD_A_ARS';
+
+    dolarInput.placeholder =
+      modo === 'USD_A_ARS'
+        ? 'Ingrese dólares'
+        : 'Ingrese pesos';
+
+    resultado.textContent = '';
+    dolarInput.value = '';
+  });
+
+  dolarInput.addEventListener('input', convertir);
+</script>
